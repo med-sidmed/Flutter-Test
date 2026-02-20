@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:fluttertest/pages/users_page.dart';
 
 class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -75,8 +77,9 @@ class _LoginPageState extends State<LoginPage> {
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        print(
-                          'Email: ${_emailController.text}, Password: ${_passwordController.text}',
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const UsersPage()),
                         );
                       }
                     },
